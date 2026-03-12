@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay San Vicente | System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="login-section">
+        <div class="login-card">
+            <img src="BRGYN.png" alt="Logo">
+            <h1>Barangay San Vicente</h1>
+            <p class="subtitle">Barangay Information System</p>
+            <form id="loginForm">
+                <div class="input-group">
+                    <span class="icon">👤</span>
+                    <input type="text" id="user" required>
+                    <label>Username</label>
+                </div>
+                <div class="input-group">
+                    <span class="icon">🔒</span>
+                    <input type="password" id="pass" required>
+                    <label>Password</label>
+                </div>
+                <button type="submit" class="login-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="dashboard-section">
+        <div class="sidebar">
+            <img src="BRGYN.png" alt="Logo">
+            <h2>BRGY. SAN VICENTE</h2>
+            <ul>
+                <li class="nav-item active" onclick="showPage('dashboard')">Dashboard</li>
+                <li class="nav-item" onclick="showPage('residents')">Residents</li>
+                <li class="nav-item" onclick="showPage('households')">Households</li>
+                <li class="nav-item" onclick="showPage('blotter')">Blotter</li>
+                <li class="nav-item" onclick="showPage('reports')">Reports</li>
+                <li class="nav-item" onclick="showPage('barangay-official')">Barangay Official</li>
+                <li class="logout-btn" onclick="handleLogout()">Logout</li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div id="dashboard-page" class="page-content active">
+                <h1>Dashboard Overview</h1>
+                <div class="cards">
+                    <div class="card blue"><h3>Total Residents</h3><p id="dash-residents">0</p></div>
+                    <div class="card blue"><h3>Male</h3><p id="dash-male">0</p></div>
+                    <div class="card pink"><h3>Female</h3><p id="dash-female">0</p></div>
+                    <div class="card green"><h3>Senior Citizen</h3><p id="dash-seniors">0</p></div>
+                    <div class="card yellow"><h3>PWD</h3><p id="dash-pwd">0</p></div>
+                    <div class="card orange"><h3>Households</h3><p id="dash-households">0</p></div>
+                </div>
+            </div>
+
+            <div id="residents-page" class="page-content">
+                <h1>Resident Profiling</h1>
+                <div class="form-container">
+                    <form id="residentForm">
+                        <h3>Personal Information</h3>
+                        <div class="form-grid">
+                            <div><label>Last Name</label><input type="text" id="res-lname" placeholder="Enter last name" required></div>
+                            <div><label>First Name</label><input type="text" id="res-fname" placeholder="Enter first name" required></div>
+                            <div><label>Middle Name</label><input type="text" id="res-mname" placeholder="Enter middle name"></div>
+                            <div><label>Gender</label>
+                                <select id="res-gender" required>
+                                    <option value="" disabled selected>Select option</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            <div><label>Date of Birth</label><input type="date" id="res-dob" onchange="calculateAgeAndSenior()" required></div>
+                            <div><label>Age</label><input type="number" id="res-age" placeholder="Age" readonly></div>
+                            <div><label>Civil Status</label>
+                                <select id="res-civil">
+                                    <option value="Single">Single</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Widowed">Widowed</option>
+                                    <option value="Separated">Separated</option>
+                                </select>
+                            </div>
+                            <div><label>Nationality</label><input type="text" id="res-nat" value="Filipino"></div>
+                        </div>
+
+                        <h3>Address Information</h3>
+                        <div class="form-grid">
+                            <div><label>House No.</label><input type="text" id="res-houseno"></div>
+                            <div><label>Street</label><input type="text" id="res-street"></div>
+                            <div><label>Purok / Zone</label><input type="text" id="res-purok" required></div>
+                            <div><label>Barangay</label><input type="text" id="res-brgy" value="San Vicente" readonly></div>
+                        </div>
+
+                        <h3>Other Details</h3>
+                        <div class="form-grid">
+                            <div><label>Occupation</label><input type="text" id="res-occ"></div>
+                            <div><label>Contact Number</label><input type="text" id="res-contact"></div>
+                            <div><label>Senior Citizen</label>
+                                <select id="res-senior">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                            <div><label>PWD</label>
+                                <select id="res-pwd">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                            <div><label>Solo Parent</label>
+                                <select id="res-soloparent">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                            <div><label>4Ps Beneficiary</label>
+                                <select id="res-4ps">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                            <div><label>Registered Voter</label>
+                                <select id="res-voter">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                            <div><label>Indigenous People</label>
+                                <select id="res-ip">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-save">Save Resident</button>
+                            <button type="reset" class="btn-clear">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="households-page" class="page-content">
+                <h1>Household Profiling</h1>
+                <div class="form-container">
+                    <form id="householdForm">
+                        <h3>Household Information</h3>
+                        <div class="form-grid">
+                            <div><label>Household Head</label><input type="text" id="hh-head" required></div>
+                            <div><label>Total Members</label><input type="number" id="hh-members" required></div>
+                            <div><label>Purok / Zone</label><input type="text" id="hh-purok" required></div>
+                            <div><label>Contact Number</label><input type="text" id="hh-contact"></div>
+                        </div>
+                        <h3>Address Information</h3>
+                        <div class="form-grid">
+                            <div><label>House No.</label><input type="text" id="hh-houseno"></div>
+                            <div><label>Street</label><input type="text" id="hh-street"></div>
+                            <div><label>Purok / Zone</label><input type="text" id="hh-purok2"></div>
+                            <div><label>Barangay</label><input type="text" id="hh-brgy" value="San Vicente"></div>
+                        </div>
+                        <h3>Household Details</h3>
+                        <div class="form-grid">
+                            <div><label>House Ownership</label><select id="hh-ownership"><option value="Owned">Owned</option><option value="Rented">Rented</option><option value="Informal Settler">Informal Settler</option></select></div>
+                            <div><label>Housing Type</label><select id="hh-type"><option value="Concrete">Concrete</option><option value="Semi-Concrete">Semi-Concrete</option><option value="Wood">Wood</option></select></div>
+                            <div><label>Electricity</label><select id="hh-electricity"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                            <div><label>Water Supply</label><select id="hh-water"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                            <div><label>Toilet Facility</label><select id="hh-toilet"><option value="With Toilet">With Toilet</option><option value="Without Toilet">Without Toilet</option></select></div>
+                            <div><label>4Ps Beneficiary</label><select id="hh-4ps"><option value="Yes">Yes</option><option value="No">No</option></select></div>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-save">Save Household</button>
+                            <button type="reset" class="btn-clear">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="blotter-page" class="page-content">
+                <h1>Blotter Records</h1>
+                <div class="form-container">
+                    <form id="blotterForm">
+                        <h3>Incident Information</h3>
+                        <div class="form-grid">
+                            <div><label>Blotter No.</label><input type="text" id="blotter-no" placeholder="Auto-generated" disabled></div>
+                            <div><label>Date of Incident</label><input type="date" id="blotter-date"></div>
+                            <div><label>Time of Incident</label><input type="time" id="blotter-time"></div>
+                            <div><label>Place of Incident</label><input type="text" id="blotter-place"></div>
+                        </div>
+
+                        <h3>Complainant Information</h3>
+                        <div class="form-grid">
+                            <div><label>Full Name</label><input type="text" id="complainant-name"></div>
+                            <div><label>Address</label><input type="text" id="complainant-address"></div>
+                            <div><label>Contact Number</label><input type="text" id="complainant-contact"></div>
+                        </div>
+
+                        <h3>Respondent Information</h3>
+                        <div class="form-grid">
+                            <div><label>Full Name</label><input type="text" id="respondent-name"></div>
+                            <div><label>Address</label><input type="text" id="respondent-address"></div>
+                            <div><label>Contact Number</label><input type="text" id="respondent-contact"></div>
+                        </div>
+
+                        <h3>Blotter Details</h3>
+                        <div class="form-grid">
+                            <div><label>Type of Incident</label><select id="blotter-type"><option value="Theft">Theft</option><option value="Physical Injury">Physical Injury</option><option value="Threat">Threat</option><option value="Property Damage">Property Damage</option><option value="Others">Others</option></select></div>
+                            <div><label>Status</label><select id="blotter-status"><option value="Ongoing">Ongoing</option><option value="Settled">Settled</option><option value="Referred">Referred</option></select></div>
+                        </div>
+
+                        <div class="textarea-group">
+                            <label>Incident Description</label>
+                            <textarea id="blotter-description" rows="5" placeholder="Describe the incident here..."></textarea>
+                        </div>
+
+                        <div class="textarea-group">
+                            <label>Action Taken</label>
+                            <textarea id="blotter-action" rows="4" placeholder="Enter action taken..."></textarea>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-save">Save Blotter</button>
+                            <button type="reset" class="btn-clear">Clear</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div id="reports-page" class="page-content">
+                <h1>Reports</h1>
+                <div class="form-container">
+                    <form class="filter-form" id="filterForm">
+                        <div class="form-grid">
+                            <div>
+                                <label>Report Category</label>
+                                <select id="reportCategory">
+                                    <option value="All" selected>All Records</option>
+                                    <option value="Resident">Residents</option>
+                                    <option value="Household">Households</option>
+                                    <option value="Blotter">Blotter</option>
+                                    <option value="4Ps Beneficiary">4Ps Beneficiaries</option>
+                                    <option value="Senior Citizens">Senior Citizens</option>
+                                    <option value="PWD">PWD</option>
+                                </select>
+                            </div>
+                            <div><label>From Date</label><input type="date" id="fromDate"></div>
+                            <div><label>To Date</label><input type="date" id="toDate"></div>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="button" class="btn-generate" onclick="generateReport()">Generate Report</button>
+                            <button type="reset" class="btn-clear" onclick="clearTable()">Clear</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="report-table-container">
+                    <h3>Report Results</h3>
+                    <table class="report-table" id="reportTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name / Head</th>
+                                <th>Category</th>
+                                <th>Details</th>
+                                <th>Date Added</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportTbody"></tbody>
+                    </table>
+                </div>
+
+                <div class="form-buttons" style="margin-top:20px;">
+                    <button type="button" class="btn-print" onclick="window.print()">Print Report</button>
+                </div>
+            </div>
+
+            <div id="barangay-official-page" class="page-content">
+                <h1>Barangay Officials</h1>
+
+                <div class="form-buttons" style="margin-bottom: 15px;">
+                    <button type="button" class="btn-save" onclick="toggleOfficialForm(true)">Add Official</button>
+                </div>
+
+                <div id="officialFormWrapper" class="form-container" style="display:none;">
+                    <form id="officialForm">
+                        <input type="hidden" id="official-edit-index" value="-1">
+                        <div class="form-grid">
+                            <div><label>First Name</label><input type="text" id="official-firstname" placeholder="First name" required></div>
+                            <div><label>Middle Name</label><input type="text" id="official-middlename" placeholder="Middle name"></div>
+                            <div><label>Last Name</label><input type="text" id="official-lastname" placeholder="Last name" required></div>
+                            <div><label>Position</label>
+                                <select id="official-position" required>
+                                    <option value="" disabled selected>Select position</option>
+                                    <option>Barangay Captain</option>
+                                    <option>Barangay Kagawad</option>
+                                    <option>Secretary</option>
+                                    <option>Treasurer</option>
+                                    <option>Staff</option>
+                                </select>
+                            </div>
+                            <div><label>Contact Number</label><input type="text" id="official-contact" placeholder="Contact number"></div>
+                            <div><label>Address</label><input type="text" id="official-address" placeholder="Address"></div>
+                            <div><label>Term Start Date</label><input type="date" id="official-term-start" required></div>
+                            <div><label>Term End Date</label><input type="date" id="official-term-end" required></div>
+                            <div><label>Status</label>
+                                <select id="official-status" required>
+                                    <option value="" disabled selected>Select status</option>
+                                    <option>Active</option>
+                                    <option>Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn-save">Save Official</button>
+                            <button type="button" class="btn-clear" onclick="toggleOfficialForm(false)">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="report-table-container">
+                    <h3>Official List</h3>
+                    <table class="report-table" id="officialTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Position</th>
+                                <th>Contact</th>
+                                <th>Address</th>
+                                <th>Term</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="officialTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let db = JSON.parse(localStorage.getItem('sanVicenteDB')) || [];
+        let officials = JSON.parse(localStorage.getItem('barangayOfficials')) || [];
+
+        function saveToDB() {
+            localStorage.setItem('sanVicenteDB', JSON.stringify(db));
+            updateDashboardStats();
+        }
+
+        function calculateAgeAndSenior() {
+            const dobInput = document.getElementById('res-dob').value;
+            if (!dobInput) return;
+            const dob = new Date(dobInput);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+            document.getElementById('res-age').value = age;
+            document.getElementById('res-senior').value = (age >= 60) ? "Yes" : "No";
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById(pageId + '-page').classList.add('active');
+            const clicked = event && event.currentTarget; if (clicked) clicked.classList.add('active');
+            if(pageId === 'dashboard') updateDashboardStats();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            if (document.getElementById('user').value === "admin" && document.getElementById('pass').value === "sanvicente2026") {
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('dashboard-section').style.display = 'flex';
+                updateDashboardStats();
+            } else {
+                alert("Incorrect login!");
+            }
+        });
+
+        document.getElementById('residentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const entry = {
+                id: Date.now(),
+                category: 'Resident',
+                name: `${document.getElementById('res-fname').value} ${document.getElementById('res-lname').value}`,
+                gender: document.getElementById('res-gender').value,
+                senior: document.getElementById('res-senior').value,
+                pwd: document.getElementById('res-pwd').value,
+                fourPs: document.getElementById('res-4ps').value,
+                details: `${document.getElementById('res-gender').value}, ${document.getElementById('res-age').value} y/o`,
+                address: `Purok ${document.getElementById('res-purok').value}, ${document.getElementById('res-street').value}`,
+                date: new Date().toISOString().split('T')[0],
+            };
+            db.push(entry); saveToDB(); alert('Resident Saved!'); this.reset();
+        });
+
+        document.getElementById('householdForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const entry = {
+                id: Date.now(),
+                category: 'Household',
+                name: document.getElementById('hh-head').value,
+                details: `Members: ${document.getElementById('hh-members').value}`,
+                address: `Purok ${document.getElementById('hh-purok').value}, ${document.getElementById('hh-street').value}`,
+                date: new Date().toISOString().split('T')[0],
+                fourPs: document.getElementById('hh-4ps').value,
+            };
+            db.push(entry); saveToDB(); alert('Household Saved!'); this.reset();
+        });
+
+        document.getElementById('blotterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const entry = {
+                id: Date.now(),
+                category: 'Blotter',
+                name: document.getElementById('complainant-name').value,
+                details: `${document.getElementById('blotter-type').value} @ ${document.getElementById('blotter-place').value}`,
+                date: document.getElementById('blotter-date').value || new Date().toISOString().split('T')[0],
+                status: document.getElementById('blotter-status').value,
+            };
+            db.push(entry); saveToDB(); alert('Blotter Saved!'); this.reset();
+        });
+
+        function generateReport() {
+            const category = document.getElementById('reportCategory').value;
+            const fromDate = document.getElementById('fromDate').value;
+            const toDate = document.getElementById('toDate').value;
+            const tbody = document.getElementById('reportTbody');
+            tbody.innerHTML = '';
+
+            let filtered = db;
+            if (category !== 'All') {
+                if (category === 'Senior Citizens') filtered = db.filter(i => i.senior === 'Yes');
+                else if (category === '4Ps Beneficiary') filtered = db.filter(i => i.fourPs === 'Yes');
+                else if (category === 'PWD') filtered = db.filter(i => i.pwd === 'Yes');
+                else filtered = db.filter(i => i.category === category);
+            }
+
+            if (fromDate) filtered = filtered.filter(i => i.date >= fromDate);
+            if (toDate) filtered = filtered.filter(i => i.date <= toDate);
+
+            let resCount = 0;
+            let hhCount = 0;
+            let blCount = 0;
+
+            filtered.forEach((item) => {
+                let displayID = '';
+                if (item.category === 'Resident') displayID = (++resCount).toString().padStart(3, '0');
+                else if (item.category === 'Household') displayID = 'H' + (++hhCount).toString().padStart(3, '0');
+                else if (item.category === 'Blotter') displayID = 'B' + (++blCount).toString().padStart(3, '0');
+
+                const statusContent = item.status ? item.status : '<span style="color: green; font-weight: bold;">Active</span>';
+
+                const row = `
+                    <tr>
+                        <td>${displayID}</td>
+                        <td>${item.name}</td>
+                        <td>${item.category}</td>
+                        <td>${item.details || ''}</td>
+                        <td>${item.date}</td>
+                        <td>${statusContent}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">No records found.</td></tr>';
+            }
+        }
+
+        function clearTable() { document.getElementById('reportTbody').innerHTML = ''; }
+
+        function deleteItem(id) {
+            if (confirm("Delete record?")) {
+                db = db.filter(i => i.id !== id);
+                saveToDB();
+                generateReport();
+            }
+        }
+
+        function toggleOfficialForm(show) {
+            const wrapper = document.getElementById('officialFormWrapper');
+            const form = document.getElementById('officialForm');
+            const editIndex = parseInt(document.getElementById('official-edit-index').value, 10);
+            if (show) {
+                if (editIndex < 0) {
+                    form.reset();
+                }
+                wrapper.style.display = 'block';
+            } else {
+                wrapper.style.display = 'none';
+                form.reset();
+                document.getElementById('official-edit-index').value = -1;
+            }
+        }
+
+        function loadOfficials() {
+            const tbody = document.getElementById('officialTbody');
+            tbody.innerHTML = '';
+            officials.forEach((official, index) => {
+                const fullName = `${official.lastName}, ${official.firstName} ${official.middleName || ''}`.trim();
+                const term = `${official.termStart || 'N/A'} - ${official.termEnd || 'N/A'}`;
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${fullName}</td>
+                        <td>${official.position}</td>
+                        <td>${official.contact || ''}</td>
+                        <td>${official.address || ''}</td>
+                        <td>${term}</td>
+                        <td>${official.status}</td>
+                        <td>
+                            <button type="button" onclick="editOfficial(${index})" class="btn-save">Edit</button>
+                            <button type="button" onclick="removeOfficial(${index})" class="btn-clear">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            if (officials.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;">No officials added yet.</td></tr>';
+            }
+        }
+
+        function saveOfficials() {
+            localStorage.setItem('barangayOfficials', JSON.stringify(officials));
+            loadOfficials();
+        }
+
+        function editOfficial(index) {
+            const official = officials[index];
+            if (!official) return;
+            document.getElementById('official-firstname').value = official.firstName;
+            document.getElementById('official-middlename').value = official.middleName;
+            document.getElementById('official-lastname').value = official.lastName;
+            document.getElementById('official-position').value = official.position;
+            document.getElementById('official-contact').value = official.contact;
+            document.getElementById('official-address').value = official.address;
+            document.getElementById('official-term-start').value = official.termStart;
+            document.getElementById('official-term-end').value = official.termEnd;
+            document.getElementById('official-status').value = official.status;
+            document.getElementById('official-edit-index').value = index;
+            toggleOfficialForm(true);
+        }
+
+        function removeOfficial(index) {
+            if (confirm('Delete this official?')) {
+                officials.splice(index, 1);
+                saveOfficials();
+            }
+        }
+
+        document.getElementById('officialForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('official-edit-index').value, 10);
+            const officialData = {
+                firstName: document.getElementById('official-firstname').value.trim(),
+                middleName: document.getElementById('official-middlename').value.trim(),
+                lastName: document.getElementById('official-lastname').value.trim(),
+                position: document.getElementById('official-position').value,
+                contact: document.getElementById('official-contact').value.trim(),
+                address: document.getElementById('official-address').value.trim(),
+                termStart: document.getElementById('official-term-start').value,
+                termEnd: document.getElementById('official-term-end').value,
+                status: document.getElementById('official-status').value,
+            };
+
+            if (!officialData.firstName || !officialData.lastName || !officialData.position || !officialData.termStart || !officialData.termEnd || !officialData.status) {
+                alert('Please fill all required fields');
+                return;
+            }
+
+            if (index >= 0 && index < officials.length) {
+                officials[index] = officialData;
+                alert('Barangay official updated!');
+            } else {
+                officials.push(officialData);
+                alert('Barangay official added!');
+            }
+
+            document.getElementById('official-edit-index').value = -1;
+            saveOfficials();
+            toggleOfficialForm(false);
+        });
+
+        function updateDashboardStats() {
+            const residents = db.filter(i => i.category === 'Resident');
+            const households = db.filter(i => i.category === 'Household');
+            const blotters = db.filter(i => i.category === 'Blotter');
+            const total = residents.length;
+
+            document.getElementById('dash-residents').innerText = total;
+            document.getElementById('dash-male').innerText = residents.filter(i => i.gender === 'Male').length;
+            document.getElementById('dash-female').innerText = residents.filter(i => i.gender === 'Female').length;
+            document.getElementById('dash-seniors').innerText = residents.filter(i => i.senior === 'Yes').length;
+            document.getElementById('dash-pwd').innerText = residents.filter(i => i.pwd === 'Yes').length;
+            document.getElementById('dash-4ps').innerText = residents.filter(i => i.fourPs === 'Yes').length;
+            document.getElementById('dash-households').innerText = households.length;
+            document.getElementById('dash-blotter').innerText = blotters.length;
+
+            // Population stats chart removed
+            // No dashboard-bars DOM element exists now, so skip chart rendering.
+            // Future: add chart back if needed with a dedicated section and data visualization.
+
+        }
+
+        function handleLogout() { if (confirm("Logout?")) location.reload(); }
+
+        updateDashboardStats();
+        loadOfficials();
+        if (document.getElementById('reportCategory')) generateReport();
+    </script>
+</body>
+</html>
